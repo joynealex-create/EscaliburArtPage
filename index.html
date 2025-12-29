@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Escalitu_Art — Atelier</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#000000; /* black base */
+      --neon-1:#2ef00c; /* neon green */
+      --neon-2:#fe3f00; /* neon cyan */
+      --neon-3:#000000; /* neon pink */
+      --card:#0b0b0b;
+      --glass: rgba(255,255,255,0.03);
+      --accent-shadow: 0 6px 30px rgba(0, 0, 0, 0.6);
+      --glass-border: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(0, 255, 13, 0.03), transparent),
+                  radial-gradient(800px 400px at 90% 90%, rgba(57,255,20,0.02), transparent),
+                  var(--bg);
+      color:#e6f7ff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+    }
+
+    /* subtle animated grain / scanlines */
+    .grain{
+      pointer-events:none;
+      position:fixed;inset:0;mix-blend-mode:soft-light;opacity:0.06;background-image:linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px);background-size:100% 3px;
+    }
+
+    header{
+      position:sticky;top:0;z-index:40;backdrop-filter:blur(6px);background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      border-bottom:1px solid var(--glass-border);
+    }
+    .nav{max-width:1200px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{
+      width:48px;height:48px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-weight:900;
+      background:linear-gradient(135deg,var(--neon-3),var(--neon-2));box-shadow:0 6px 18px rgba(0,0,0,0.6),0 0 18px rgba(255,0,212,0.05) inset;
+      color:#000;font-size:18px;letter-spacing:1px
+    }
+    nav ul{display:flex;gap:12px;list-style:none;margin:0;padding:0}
+    nav a{color:inherit;text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;transition:all .22s ease;position:relative}
+    nav a:before{content:'';position:absolute;inset:0;border-radius:8px;box-shadow:0 0 18px rgba(0,0,0,0.6) inset;opacity:0;transition:opacity .2s}
+    nav a:hover{transform:translateY(-2px)}
+
+    /* Hero */
+    .hero{max-width:1200px;margin:48px auto;padding:40px 24px;display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+    .hero-left h1{font-family:'Orbitron';font-weight:900;margin:0;font-size:48px;line-height:1.02;color:var(--neon-2);text-shadow:0 0 20px rgba(0,231,255,0.08)}
+    .hero-left p{margin-top:14px;color:#cfefff;opacity:0.9;max-width:60%}
+    .cta-row{display:flex;gap:12px;margin-top:20px}
+
+    /* Futuristic buttons */
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:12px;font-weight:700;border:none;cursor:pointer;position:relative;overflow:hidden;
+      backdrop-filter:blur(6px);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.04);color:var(--neon-1);box-shadow:var(--accent-shadow);
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .btn:active{transform:translateY(2px)}
+    .btn--primary{background:linear-gradient(90deg,var(--neon-2),var(--neon-3));color:#000;text-shadow:none;box-shadow:0 10px 40px rgba(0,231,255,0.12);border:none}
+    .btn--primary:after{content:'';position:absolute;left:-40%;top:0;width:40%;height:100%;transform:skewX(-18deg);background:linear-gradient(90deg,rgba(255,255,255,0.12),rgba(255,255,255,0));opacity:.25;transition:all .6s}
+    .btn--primary:hover:after{left:120%}
+
+    /* neon outline button */
+    .btn--ghost{color:var(--neon-1);border:1px solid rgba(57,255,20,0.12);box-shadow:0 6px 30px rgba(57,255,20,0.04), 0 0 18px rgba(57,255,20,0.06) inset}
+    .btn--ghost:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(57,255,20,0.06), 0 0 40px rgba(57,255,20,0.08)}
+
+    .hero-right{min-height:260px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));padding:18px;border:1px solid var(--glass-border);display:flex;flex-direction:column;gap:12px}
+    .preview-card{flex:1;border-radius:10px;background:linear-gradient(180deg, rgba(0,0,0,0.25), rgba(255,255,255,0.01));display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+    .preview-thumb{border-radius:8px;background:linear-gradient(135deg,var(--neon-2),var(--neon-3));display:flex;align-items:center;justify-content:center;color:#000;font-weight:800}
+
+    /* Sections */
+    main{max-width:1200px;margin:18px auto;padding:12px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:linear-gradient(180deg,var(--card), rgba(255,255,255,0.01));border-radius:12px;padding:18px;border:1px solid var(--glass-border);box-shadow:0 10px 30px rgba(0,0,0,0.6)}
+    .card h3{margin:6px 0 8px;font-family:'Orbitron',sans-serif;color:var(--neon-3)}
+    .card p{opacity:0.9;color:#dff6ff}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+    .tile{height:160px;border-radius:10px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));position:relative;overflow:hidden;border:1px solid var(--glass-border)}
+    .tile:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg, rgba(0,0,0,0.25), rgba(255,255,255,0.02));}
+
+    /* Footer */
+    footer{max-width:1200px;margin:40px auto;padding:24px;color:#bfefff;opacity:0.9}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:520px){
+      nav ul{display:none}
+      .grid{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr}
+      .hero-left p{max-width:100%}
+      .logo{width:40px;height:40px}
+      .hero-left h1{font-size:34px}
+    }
+
+    /* subtle animated neon lines */
+    .neon-lines{position:fixed;left:0;top:20%;height:60%;width:6px;background:linear-gradient(180deg, transparent 0%, rgba(0,231,255,0.06) 20%, transparent 40%);box-shadow:0 0 40px rgba(0,231,255,0.03);opacity:0.6}
+    .neon-pulse{animation:pulse 3.6s infinite}
+    @keyframes pulse{0%{opacity:0.18;transform:translateY(-6px)}50%{opacity:0.9;transform:translateY(6px)}100%{opacity:0.18;transform:translateY(-6px)}}
+
+    /* small utility */
+    .muted{opacity:0.7;font-size:14px}
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <div class="neon-lines neon-pulse" style="left: 110px;%"></div>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo"><img src="imagens/logo.png" alt="Logo Escalibur_Art" width="150"> </div>
+
+        <div>
+          <div style="font-weight:700">Escalibur_Art</div>
+          <div class="muted" style="font-size:12px">atelier: Artesanato · Tatuagem</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#portfolio">Artesanato</a></li>
+          <li><a href="#Tatuagens">Tatuagens</a></li>
+          <li><a href="#agenda">Agenda</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-left">
+      <h1>Biojoias Artesanais, Arte Medieval — Do elfico ao bárbaro!</h1>
+      <p>Um espaço underground de projetos autorais, onde o tempo se mistura junto a nossa miscelanea de cultura e arte.</p>
+      <div class="cta-row">
+        <button class="btn btn--primary">Agendar visita</button>
+        <button class="btn btn--ghost">Ver portfólio</button>
+      </div>
+
+      
+    </div>
+    <aside class="hero-right">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="font-weight:700">Destaque</div>
+        <div class="muted">Última atualização: 31/10/2025</div>
+      </div>
+      <div class="preview-card">
+        <div class="preview-thumb"><img src="imagens/madmonster.png" alt="Epoximadmonster" width="230"></div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="background:linear-gradient(90deg,var(--neon-2),var(--neon-3));padding:8px;border-radius:8px;font-weight:700;color:#000">Exposição — Mad Monster</div>
+          <div style="flex:1;display:flex;align-items:center;justify-content:center;color:#cfefff;opacity:0.9">Luminária em Epoxi, com cranio canino, dentes de jacaré, couro de jacaré e pedras diversas.</div>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <main>
+    <section id="sobre" class="card" style="margin-bottom:18px">
+      <h3>Sobre</h3>
+      <p>A Escalibur Art nasce no periodo caótico da pandemia, em 2020, quando seu criador, Joy Alex (vulgo:Rolo) teve que deixar a vida nômade. No entanto, como todo artista verdadeiro, não poderia abandonar seu talento, e a cultura dos Malucos de Estrada a qual pertence. Portanto, após muito pensar, decidiu se reinventar, embarcando em um novo tipo de "rolê", migrando para o digital. Sua Arte no entanto, continua seguindo a essencia que sempre teve, misturando elementos da natureza com o aço, o cobre ou a linha, trazendo ao mundo artes unicas, dotadas de estilo e embuídas com a energia da natureza.</p>
+    </section>
+ 
+    <section id="portfolio" style="margin-bottom:18px">
+      <h3 style="font-family:'Orbitron'">Portfólio</h3>
+      <div class="gallery">
+        <div class="tile"><img src="imagens/tattoo.png" alt="Tattoo Sasuke" width="260" ></div>
+        <div class="tile"><img src="imagens/colar.png" alt="colares" width="260" ></div>
+        <div class="tile"><img src="imagens/core.png" alt="tatoo coração" width="280" ></div>
+        <div class="tile"><img src="imagens/fili.png" alt="Colar Filigrana" width="280
+          "></div>
+      </div>
+    </section>
+
+    <section id="agenda" class="grid" style="margin-top:18px">
+      <div class="card">
+        <h3>Eventos</h3>
+        <p>Feira Tuntuense — 12/12/2025</p>
+      </div><img src="">
+      </div>
+      <div class="card">
+        <h3>Coleção</h3>
+        <p>Coleção de Natal — Artes Disponíveis</p>
+      </div>
+      <div class="card">
+        <h3>Residência</h3>
+        <p>Promoção de Natal — valida de 01/12 até 27/12/2025</p>
+      </div>
+    </section>
+
+    <section id="contato" class="card" style="margin-top:18px;display:flex;gap:18px;flex-wrap:wrap">
+      <div style="flex:1;min-width:240px">
+        <h3>Contato</h3>
+        <p class="muted">Nos Envie uma Mensagem ou nos visite pessoalmente: Rua Senador Archer, 325 — Centro, Tuntum - MA</p>
+      </div>
+      <form style="flex:1;min-width:260px;display:flex;flex-direction:column;gap:8px" onsubmit="event.preventDefault();send();">
+        <input name="nome" placeholder="Seu nome" style="padding:12px;border-radius:8px;border:1px solid var(--glass-border);background:transparent;color:inherit" required>
+        <input name="email" placeholder="seu@email" style="padding:12px;border-radius:8px;border:1px solid var(--glass-border);background:transparent;color:inherit" required>
+        <textarea name="mensagem" placeholder="Mensagem" style="padding:12px;border-radius:8px;border:1px solid var(--glass-border);background:transparent;color:inherit;height:110px" required></textarea>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn--primary" type="submit">Enviar</button>
+          <button class="btn btn--ghost" type="reset">Limpar</button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <div>© Escalibur Art — 2025</div>
+      <div class="muted">Siga-nos nas redes — @Escalibur_Art / @Escalibur.tattoo</div>
+    </div>
+  </footer>
+
+  <script>
+    // Small JS for interactivity
+    function send(){
+      // fake submit — replace with fetch to your API
+      alert('Mensagem enviada — obrigado!');
+      document.querySelector('form').reset();
+    }
+
+    // Smooth anchor scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        const t=document.querySelector(a.getAttribute('href'));
+        if(t) t.scrollIntoView({behavior:'smooth',block:'center'});
+      })
+    })
+
+    // tiny floating glow effect on buttons based on mouse position
+    document.querySelectorAll('.btn').forEach(btn=>{
+      btn.addEventListener('mousemove', e=>{
+        const rect=btn.getBoundingClientRect();
+        const x=(e.clientX-rect.left)/(rect.width)*100;
+        const y=(e.clientY-rect.top)/(rect.height)*100;
+        btn.style.boxShadow = `0 10px 30px rgba(0,0,0,0.6), 0 0 40px rgba(0,231,255,0.06), ${x/5}px ${y/10}px 60px rgba(0,231,255,0.06)`;
+      });
+      btn.addEventListener('mouseleave',()=>{btn.style.boxShadow='var(--accent-shadow)'});
+    })
+  </script>
+</body>
+</html>

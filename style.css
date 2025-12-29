@@ -1,0 +1,7 @@
+
+.tile{
+    display:flex ;
+    margin:25 auto;
+    width:240px;
+    border-radius: 5px;
+}
